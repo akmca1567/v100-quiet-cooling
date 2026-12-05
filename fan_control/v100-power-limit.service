@@ -1,0 +1,12 @@
+[Unit]
+Description=Persistent 225W Power Limit Policy for 5x NVIDIA Tesla V100 PCIe 32GB (1500W PSU Budget)
+After=syslog.target systemd-modules-load.service nvidia-persistenced.service
+Before=v100-cooling.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c '/usr/bin/nvidia-smi -pm 1 && /usr/bin/nvidia-smi -pl 225'
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,25 @@
+[Unit]
+Description=5x NVIDIA Tesla V100 GPU + HBM2 Closed-Loop EC Blower PWM Control Daemon (TYAN S8030GM2NE)
+After=multi-user.target nvidia-persistenced.service v100-power-limit.service
+Wants=v100-power-limit.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=root
+Environment="BLOWER_MODEL=AI-CLS8"
+Environment="EXPECTED_GPUS=5"
+Environment="POLL_INTERVAL_S=2.0"
+Environment="IPMI_PWM_ID=0x05"
+Environment="IPMI_CMD_BYTE=0x44"
+ExecStart=/usr/bin/python3 /opt/v100-cooling/v100_cooling_daemon.py
+# Mandatory Hardware/Software Fail-Safe: force SYS_FAN_4 (0x05) to 100% (0x64) whenever service stops or crashes
+# Chains AST2500 v4.11+ cmd byte 0x44 with older S8030 BMC fallback 0x05
+ExecStopPost=-/bin/sh -c '/usr/bin/ipmitool raw 0x2e 0x44 0xfd 0x19 0x00 0x05 0x01 0x64 || /usr/bin/ipmitool raw 0x2e 0x05 0xfd 0x19 0x00 0x05 0x01 0x64'
+Restart=always
+RestartSec=2
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

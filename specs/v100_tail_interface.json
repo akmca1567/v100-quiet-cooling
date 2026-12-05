@@ -1,0 +1,746 @@
+{
+  "title": "NVIDIA Tesla V100 PCIe 32GB - tail (East) end interface, Gate 1 metrology",
+  "owner": "shroud-metrology",
+  "version": "1.0",
+  "units": "mm",
+  "coordinate_system": {
+    "origin": "Intersection of the outer tail-face plane, the bottom card edge (PCIe edge-finger datum line) and the backplate outer face",
+    "+X": "Normal to the tail face, pointing OUT of the card (East, toward the manifold). Card body occupies X < 0; X = 0 is the outer tail face (shroud lip / bottom rail / PCB edge, all flush within photo resolution).",
+    "+Y": "Along card height, from PCIe edge (Y = 0, bottom when installed) to top spine (Y = 111.15, carries the 90-deg bracket screw flange, the V100 label and the shroud screws). Rig: +Y = UP for cards standing on straight risers.",
+    "+Z": "Card thickness, from backplate outer face (Z = 0) to the outer window/shroud face with the TESLA / NVIDIA champagne bars (Z = 38.8).",
+    "handedness": "right-handed (X x Y = Z). Looking at the tail face from the manifold side (from +X), with +Z up, +Y points to the RIGHT.",
+    "photo_mapping": {
+      "far_long_edge_left_of_photo": "Y = 0 (PCIe edge-finger side; the bracket tongue/slot tab is on this side)",
+      "near_long_edge_V100_label": "Y = 111.15 top spine (bent case-screw flange of the I/O bracket is at this end; NVIDIA wordmark reads upright with its top toward this edge)",
+      "table_side": "Z = 0 backplate; tan strip just above it = PCB tail edge",
+      "window_face_up": "Z = 38.8"
+    }
+  },
+  "envelope": {
+    "height_Y": 111.15,
+    "thickness_Z": 38.8,
+    "length_X": 266.7,
+    "two_slot_pitch_ref": 40.64,
+    "source": "NVIDIA PB-08744-001 (10.5 in L, full-height, dual-slot) + PCI-SIG CEM full-height 111.15 mm; thickness 38.8 per project brief (CEM dual-slot envelope 2.67 back + 1.57 PCB + 34.8 primary = 39.0 max)"
+  },
+  "photogrammetry": {
+    "image": "reference_images/v100_tail_plug_and_recess.jpg (692x372 px stock photo)",
+    "method": "Planar projective homography (cv2.getPerspectiveTransform) of the X=0 tail plane from its 4 outer corners; out-of-plane offsets via affine +X image vector fitted to the 266.7 mm near-bottom (Y=111.15,Z=0) edge",
+    "tail_corner_anchors_px": {
+      "(Y0,Z38.8)": [
+        7.0,
+        208.5
+      ],
+      "(Y0,Z0)": [
+        14.5,
+        300.5
+      ],
+      "(Y111.15,Z0)": [
+        206.0,
+        357.5
+      ],
+      "(Y111.15,Z38.8)": [
+        205.5,
+        263.0
+      ]
+    },
+    "plusX_image_vector_px_per_mm": [
+      -1.68,
+      0.849
+    ],
+    "self_consistency_checks": {
+      "rail_holes_collinear_Z": [
+        8.98,
+        8.8,
+        8.82
+      ],
+      "top_spine_screws_Z_from_independent_solve": [
+        10.2,
+        10.2,
+        9.3,
+        9.0
+      ],
+      "eps_cavity_rows_level_Z_top_bottom": [
+        12.75,
+        7.95
+      ]
+    },
+    "molex_pitch_cross_check": {
+      "expected_pitch": 4.2,
+      "measured_column_pitch_Y_card_scale": 5.2,
+      "measured_row_pitch_Z_card_scale": 4.81,
+      "finding": "The EPS-12V header images ~24 % (Y) / ~15 % (Z) LARGER than a 4.20 mm-pitch Mini-Fit Jr. would at card scale. A 12 mm protrusion cannot explain this (camera >1.5 m away: 4 % Z-scale change across the whole tail). The low-res stock photo is therefore internally inconsistent at the ~20 % level for the connector only. Resolution adopted: card-structural features (window, lips, holes) use the card-anchored homography; the EPS-12V keep-out uses the LARGER photo-measured box (covers the datasheet body at the same centre with >=1.8 mm margin in Y). MUST be caliper-verified (see verify_before_print)."
+    },
+    "estimated_uncertainty_mm": {
+      "Y": 1.5,
+      "Z": 1.0,
+      "X_out_of_plane": 3.0
+    }
+  },
+  "tail_face": {
+    "outer_frame_YZ": [
+      [
+        0,
+        0
+      ],
+      [
+        111.15,
+        0
+      ],
+      [
+        111.15,
+        38.8
+      ],
+      [
+        0,
+        38.8
+      ]
+    ],
+    "fin_window_measured_polygon_YZ": [
+      [
+        2.27,
+        35.56
+      ],
+      [
+        53.29,
+        36.25
+      ],
+      [
+        100.14,
+        36.95
+      ],
+      [
+        106.59,
+        36.48
+      ],
+      [
+        109.78,
+        34.35
+      ],
+      [
+        110.82,
+        29.96
+      ],
+      [
+        110.7,
+        13.58
+      ],
+      [
+        108.49,
+        11.21
+      ],
+      [
+        51.65,
+        10.83
+      ],
+      [
+        4.5,
+        10.47
+      ],
+      [
+        0.72,
+        11.61
+      ],
+      [
+        -0.22,
+        13.98
+      ]
+    ],
+    "fin_window_clean": {
+      "y_min": 1.5,
+      "y_max": 110.6,
+      "z_min": 10.8,
+      "z_max": 36.5,
+      "corner_radii": {
+        "bottom_left": 2.5,
+        "bottom_right": 2.5,
+        "top_right(near spine)": 5.0,
+        "top_left": 1.0
+      }
+    },
+    "lip_thickness": {
+      "top_window_side_Z": 2.3,
+      "far_PCIe_side_Y": 1.5,
+      "near_top_spine_side_Y": 0.55,
+      "bottom_rail_PCB_backplate_side_Z": 10.8,
+      "note": "top/side lips are thin sheet (photo-limited, +/-1 mm); bottom is a solid rail from backplate (Z0) through PCB (tan, ~Z2.7-4.3) up to Z~10.8"
+    },
+    "stack_at_bottom_rail": {
+      "backplate_Z": [
+        0.0,
+        2.7
+      ],
+      "pcb_Z": [
+        2.7,
+        4.3
+      ],
+      "rail_face_Z": [
+        0.0,
+        10.8
+      ]
+    },
+    "stepped_pocket": "The fin window is a full-width rounded rectangle (Y1.5-110.6, Z10.8-36.5). The EPS-12V header rises from the PCB (Z~4.3) through a notch in the bottom rail to Z~15.8, occupying the lower edge of the window for Y~67.3-89.5; the fins behind it are stepped back/up (open dark pocket to its +Y side, header side wall visible ~6-9 mm deep). Effective insertion contour = window minus the header notch (L-step).",
+    "recess_depth": {
+      "fin_leading_edge_X": -6.5,
+      "fin_leading_edge_uncertainty": 3.0,
+      "pcb_components_visible_below_fins_X": [
+        -25.0,
+        -20.0
+      ],
+      "header_pocket_depth_X_min": -9.0,
+      "method": "parallax of far inner side-wall strip (11 px) and of header top/side faces vs. +X image vector"
+    }
+  },
+  "m3_holes": {
+    "tail_bottom_rail": [
+      {
+        "id": "H1",
+        "Y": 5.18,
+        "Z": 8.98,
+        "X_face": 0.0
+      },
+      {
+        "id": "H2",
+        "Y": 27.33,
+        "Z": 8.8,
+        "X_face": 0.0
+      },
+      {
+        "id": "H3",
+        "Y": 49.43,
+        "Z": 8.82,
+        "X_face": 0.0
+      }
+    ],
+    "pitch_Y": 22.13,
+    "thread": "M3 assumed (\u00d8~3 mm silver rings at photo scale); MAY be M2.5 - verify with an M3 screw before relying on them",
+    "none_found": "No holes/screws/clip lips visible on the top (window-side) lip, far lip or near lip of the tail face, and none on the rail to the +Y side of the EPS header.",
+    "top_spine_shroud_screws_XZ_on_Y111.15": [
+      {
+        "X": -33.7,
+        "Z": 10.2
+      },
+      {
+        "X": -113.2,
+        "Z": 10.2
+      },
+      {
+        "X": -184.0,
+        "Z": 9.3
+      },
+      {
+        "X": -248.0,
+        "Z": 9.0
+      }
+    ],
+    "top_spine_note": "Factory Torx shroud screws on the top-spine face (Y=111.15), Z~9.5; nearest the tail at X~-34 (+/-4). A clamp/sleeve may use these only with a longer screw of the same thread (verify)."
+  },
+  "eps12v": {
+    "type": "CPU 8-pin EPS-12V, Molex Mini-Fit Jr. 2x4 right-angle PCB header (4.20 mm pitch), mating face +X",
+    "orientation": "4 columns along Y, 2 rows along Z; latch ramp on the PCB (Z-low / backplate) side directly above a PCB edge notch",
+    "cavity_centre_YZ": [
+      78.95,
+      10.35
+    ],
+    "cavity_centres_YZ_photo": [
+      [
+        71.02,
+        12.83
+      ],
+      [
+        76.21,
+        12.69
+      ],
+      [
+        81.39,
+        12.68
+      ],
+      [
+        86.6,
+        12.81
+      ],
+      [
+        71.25,
+        7.82
+      ],
+      [
+        76.48,
+        8.11
+      ],
+      [
+        81.73,
+        8.08
+      ],
+      [
+        86.89,
+        7.78
+      ]
+    ],
+    "header_face_photo_box": {
+      "y_min": 67.37,
+      "y_max": 89.49,
+      "z_min": 3.15,
+      "z_max": 15.8,
+      "X_face": 0.0,
+      "X_face_tol": [
+        -1.0,
+        1.0
+      ]
+    },
+    "header_datasheet_box_same_centre": {
+      "y_min": 69.95,
+      "y_max": 87.95,
+      "z_min": 5.25,
+      "z_max": 15.45,
+      "size": [
+        18.0,
+        10.2
+      ]
+    },
+    "distance_top_spine_to_header_top_Y": 21.66,
+    "distance_top_spine_to_header_far_side_Y": 43.78,
+    "latch_boss_YZ": [
+      78.78,
+      4.85
+    ],
+    "pcb_notch_Y": [
+      78.72,
+      83.24
+    ],
+    "protrusion_note": "Header face is flush with the PCB/rail tail plane (X = 0 +/- 1 mm): its lower edge images exactly on the PCB top edge line. It \"protrudes\" ~9-12 mm relative to the RECESSED fins/pocket around it, not beyond the outer tail face.",
+    "keepout_solids_XYZ": {
+      "eps_header_on_card": {
+        "x": [
+          -13.0,
+          0.5
+        ],
+        "y": [
+          67.37,
+          89.49
+        ],
+        "z": [
+          3.15,
+          15.8
+        ]
+      },
+      "eps_plug_mated_shell": {
+        "x": [
+          0.0,
+          16.0
+        ],
+        "y": [
+          66.87,
+          89.99
+        ],
+        "z": [
+          2.65,
+          16.3
+        ]
+      },
+      "eps_latch_arm_and_finger": {
+        "x": [
+          0.0,
+          18.0
+        ],
+        "y": [
+          72.95,
+          84.95
+        ],
+        "z": [
+          -10.0,
+          3.15
+        ]
+      },
+      "eps_16awg_bundle_straight": {
+        "x": [
+          16.0,
+          30.0
+        ],
+        "y": [
+          65.37,
+          91.49
+        ],
+        "z": [
+          1.15,
+          18.8
+        ]
+      },
+      "eps_16awg_bundle_bend_to_+Y": {
+        "x": [
+          20.0,
+          50.0
+        ],
+        "y": [
+          64.37,
+          135.0
+        ],
+        "z": [
+          0.15,
+          19.3
+        ]
+      }
+    },
+    "keepout_union_envelope_XYZ": {
+      "x": [
+        0.0,
+        50.0
+      ],
+      "y": [
+        64.37,
+        135.0
+      ],
+      "z": [
+        -10.0,
+        19.3
+      ]
+    },
+    "cable": "8x 16AWG (OD 2.6-3.1 mm) in 2x4, bundle ~13 x 7 mm; straight >= 14 mm beyond plug, then bend R >= 15 mm (inside) toward +Y (up, over the top spine) - recommended routing. Plug latch is pressed from the -Z (backplate) side: keep the latch/finger box clear in the manifold."
+  },
+  "insertion_spigot_recommendation": {
+    "per_side_clearance": 0.3,
+    "outer_contour_YZ": [
+      [
+        1.8,
+        13.3
+      ],
+      [
+        1.86,
+        12.81
+      ],
+      [
+        2.02,
+        12.35
+      ],
+      [
+        2.28,
+        11.93
+      ],
+      [
+        2.63,
+        11.58
+      ],
+      [
+        3.05,
+        11.32
+      ],
+      [
+        3.51,
+        11.16
+      ],
+      [
+        4.0,
+        11.1
+      ],
+      [
+        66.37,
+        11.1
+      ],
+      [
+        66.37,
+        16.8
+      ],
+      [
+        90.49,
+        16.8
+      ],
+      [
+        90.49,
+        11.1
+      ],
+      [
+        108.1,
+        11.1
+      ],
+      [
+        108.59,
+        11.16
+      ],
+      [
+        109.05,
+        11.32
+      ],
+      [
+        109.47,
+        11.58
+      ],
+      [
+        109.82,
+        11.93
+      ],
+      [
+        110.08,
+        12.35
+      ],
+      [
+        110.24,
+        12.81
+      ],
+      [
+        110.3,
+        13.3
+      ],
+      [
+        110.3,
+        31.2
+      ],
+      [
+        110.17,
+        32.31
+      ],
+      [
+        109.8,
+        33.37
+      ],
+      [
+        109.21,
+        34.32
+      ],
+      [
+        108.42,
+        35.11
+      ],
+      [
+        107.47,
+        35.7
+      ],
+      [
+        106.41,
+        36.07
+      ],
+      [
+        105.3,
+        36.2
+      ],
+      [
+        4.0,
+        36.2
+      ],
+      [
+        3.51,
+        36.14
+      ],
+      [
+        3.05,
+        35.98
+      ],
+      [
+        2.63,
+        35.72
+      ],
+      [
+        2.28,
+        35.37
+      ],
+      [
+        2.02,
+        34.95
+      ],
+      [
+        1.86,
+        34.49
+      ],
+      [
+        1.8,
+        34.0
+      ]
+    ],
+    "outer_bbox": {
+      "y": [
+        1.8,
+        110.3
+      ],
+      "z": [
+        11.1,
+        36.2
+      ]
+    },
+    "eps_notch": {
+      "y": [
+        66.37,
+        90.49
+      ],
+      "z_top": 16.8,
+      "clearance_to_header_photo_box": 1.0
+    },
+    "wall_thickness": 1.6,
+    "inner_contour_YZ": [
+      [
+        3.4,
+        13.7
+      ],
+      [
+        3.43,
+        13.48
+      ],
+      [
+        3.5,
+        13.27
+      ],
+      [
+        3.62,
+        13.08
+      ],
+      [
+        3.78,
+        12.92
+      ],
+      [
+        3.97,
+        12.8
+      ],
+      [
+        4.18,
+        12.73
+      ],
+      [
+        4.4,
+        12.7
+      ],
+      [
+        64.77,
+        12.7
+      ],
+      [
+        64.77,
+        18.4
+      ],
+      [
+        92.09,
+        18.4
+      ],
+      [
+        92.09,
+        12.7
+      ],
+      [
+        107.7,
+        12.7
+      ],
+      [
+        107.92,
+        12.73
+      ],
+      [
+        108.13,
+        12.8
+      ],
+      [
+        108.32,
+        12.92
+      ],
+      [
+        108.48,
+        13.08
+      ],
+      [
+        108.6,
+        13.27
+      ],
+      [
+        108.67,
+        13.48
+      ],
+      [
+        108.7,
+        13.7
+      ],
+      [
+        108.7,
+        29.6
+      ],
+      [
+        108.57,
+        30.71
+      ],
+      [
+        108.2,
+        31.77
+      ],
+      [
+        107.61,
+        32.72
+      ],
+      [
+        106.82,
+        33.51
+      ],
+      [
+        105.87,
+        34.1
+      ],
+      [
+        104.81,
+        34.47
+      ],
+      [
+        103.7,
+        34.6
+      ],
+      [
+        4.4,
+        34.6
+      ],
+      [
+        4.18,
+        34.57
+      ],
+      [
+        3.97,
+        34.5
+      ],
+      [
+        3.78,
+        34.38
+      ],
+      [
+        3.62,
+        34.22
+      ],
+      [
+        3.5,
+        34.03
+      ],
+      [
+        3.43,
+        33.82
+      ],
+      [
+        3.4,
+        33.6
+      ]
+    ],
+    "insertion_depth_X": [
+      -3.0,
+      0.0
+    ],
+    "face_stop_flange": "flange/gasket seat at X = 0 sealing on the tail lips + rail: 2 mm EPDM/neoprene foam gasket, flange outer = outer frame + 1.0 mm (112.2 x 39.8 mm footprint, community plates 113-114 x 40.2-41) MINUS the EPS keep-out",
+    "flow_area_inner_mm2": 2144.0,
+    "outer_area_mm2": 2577.0,
+    "velocity_at_45cfm_m_s": 9.9,
+    "retention": "No tail-face screw points exist except H1-H3 on the bottom rail (Z~8.9) - which lie BELOW the window and inside the flange footprint: use them with M3x6 (verify thread) through the flange, OR friction/gasket fit + frame-supported manifold (no load on card).",
+    "robust_alternative": "Outer sleeve over the KNOWN card envelope (111.15 x 38.8 +0.4/side, 12-15 mm long, stays clear of the first spine screw at X~-34) with an end plate cut around the EPS keep-out - insensitive to the +/-1.5 mm photo uncertainty of the thin lips."
+  },
+  "community_reference": {
+    "searched": [
+      "Thingiverse \"Nvidia Tesla V100, P100 GPU Cooling Shroud (40mm fans)\" (Bigo68; remix PaweX3)",
+      "Printables Tesla V100 PCIe fan shrouds (s4ph3r, Loudifier)",
+      "Cults3D / MakerWorld V100 9733-blower shrouds",
+      "Thingiverse V100 SXM2-PCIe 80 mm shroud (DaMoot)"
+    ],
+    "reported_common_values": {
+      "tail_plate_footprint": "113 x 40.2 to 114 x 41 mm (flush over tail)",
+      "insertion_lip_depth": "3-4 mm",
+      "fit_tolerance": "~0.7 mm/side typical FDM",
+      "screws": "M3 x 8, \u00d83.5 clearance, \u00d86.5 head pocket"
+    },
+    "status": "Values come from web-search summaries only; STL/STEP geometry could NOT be downloaded/inspected with the tools available to this agent. They agree with this metrology (plate = envelope + ~1 mm/side, shallow 3-4 mm insertion). P40/P100/V100 PCIe share the passive dual-slot full-height envelope and an East-edge CPU-8pin; exact header position may differ by board (PG600/PG610/PG500 families) - do not assume a P40 shroud notch fits a V100 without the gauge."
+  },
+  "verify_before_print": [
+    "V1 Card height at tail (Y) and thickness (Z) with calipers: expect 111.15 / 38.8",
+    "V2 Header: distance top spine -> header +Y side (photo 21.7), header width (datasheet 18.0 vs photo 22.2), header top above backplate (photo 15.8)",
+    "V3 Window: inner Z of bottom rail (10.8) and top lip (36.5); side lips (1.5 / 0.5)",
+    "V4 Rail holes H1-H3: thread M3 vs M2.5, Y = 5.2 / 27.3 / 49.4, Z = 8.9",
+    "V5 Fin leading-edge recess depth (photo 6.5 +/- 3; insertion uses 3.0)",
+    "V6 Print the 1-card test-fit gauge (3 mm spigot ring + notch, 3 offsets: -0.3 / -0.8 / -1.3 mm) BEFORE the full manifold"
+  ]
+}
