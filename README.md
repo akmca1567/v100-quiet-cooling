@@ -2,15 +2,11 @@
 
 ![Full air-train isometric](renders/full_system_air_train_iso.png)
 
-A 3D-printable, parametric forced-air cooling system for passive NVIDIA Tesla V100 PCIe 32 GB cards. An inline EC blower feeds a short acoustic duct train into a vaned collector. Each card gets its own tail boot, which slips into the collector on a sealed joint.
+This repository is a 3D-printable, parametric forced-air cooling system for passive NVIDIA Tesla V100 PCIe 32 GB cards. One inline EC blower feeds a short acoustic duct into a vaned collector. Each card gets a printed tail boot that slips into that collector on a sealed joint.
 
-This release supports **4 or 5 cards**. The CadQuery source accepts `card_count` of 4 or 5 only. A 4-card collector and a blank plug are included so you can run four cards in the five-port layout. 6-card and 8-card collectors are not in this release.
+This release supports 4 or 5 cards (CadQuery `card_count` is 4 or 5 only). The kit includes STEP and STL files, a 4-card collector, a blank plug, and a small fit gauge. Open `viewer/index.html` for an interactive 3D view.
 
-This package is the Gate 4 audited release (103 / 103 checks passed, 0.000000 mm³ reported collisions). The CAD is written for a Veddha V3C/V4C 6-GPU 2020 T-slot frame, 30 cm straight PCIe Gen 4 risers, a be quiet! Straight Power 12 1500W PSU, and a TYAN Tomcat HX S8030GM2NE host. The printed boots and collector can be used on another open-air frame if you keep the 50 mm card pitch and support the collector so its weight does not hang on the cards.
-
-`fan_control/` targets a TYAN S8030GM2NE host (`AST2500` BMC, `SYS_FAN_4`). On any other motherboard it needs a new fan-header and PWM port map.
-
-The thermal and acoustic numbers below are from the design analysis in this package, not from a completed physical build.
+The thermal and acoustic numbers below are from the design analysis in this package, not from a completed physical build. Status: CAD and print files are published; a physical build has not been finished.
 
 ## More renders
 
@@ -20,8 +16,6 @@ The thermal and acoustic numbers below are from the design analysis in this pack
 - [Support-free build-plate layout](renders/printable_kit_build_plate_layout.png)
 - [V100 tail photogrammetry overlay](specs/v100_tail_overlay.png)
 
-Open `viewer/index.html` in a browser for an interactive 3D assembly view.
-
 ## How it is put together
 
 The system is a two-part printed kit, not a single one-piece manifold:
@@ -29,6 +23,12 @@ The system is a two-part printed kit, not a single one-piece manifold:
 1. **Tail boots** (`boot_v100_tail`): one boot bolts to each bare V100 tail with three ISO 7380 M3 x 8 mm button-head screws (no washers). A 3.0 mm internal stepped L-spigot inserts into the recessed fin window, with 0.45 mm clearance per side and a 2.0 mm EPDM face gasket crushed to 1.5 mm by printed limiter bosses.
 2. **Collector** (`collector_5card`): a 4-vane, 5-port manifold. The boot stubs seat into the collector sockets with a foam slip joint (about 37.5% radial crush, plus or minus 4 mm axial and 1.5 mm radial float). A rear 2020 gantry crossbar carries the collector and hose weight through Z = plus or minus 80 mm M5 slots.
 3. **Upstream air train (primary 8 inch to 6 inch):** AC Infinity CLOUDLINE PRO S8 blower, 8 inch silencer, 8-to-6 inch reducer, then 0.75 m of 6 inch R6 insulated flex duct to the collector's 150.1 mm (153 mm beaded) inlet spigot. A compact all-6-inch train using a CLOUDLINE PRO S6 is documented as an alternate.
+
+## Host and frame assumptions
+
+This package is the Gate 4 audited release (103 / 103 checks passed, 0.000000 mm³ reported collisions). Those checks are recorded in `specs/qa_audit_report.md`. The CAD is written for a Veddha V3C/V4C 6-GPU 2020 T-slot frame, 30 cm straight PCIe Gen 4 risers, a be quiet! Straight Power 12 1500W PSU, and a TYAN Tomcat HX S8030GM2NE host. The printed boots and collector can be used on another open-air frame if you keep the 50 mm card pitch and support the collector so its weight does not hang on the cards.
+
+`fan_control/` targets a TYAN S8030GM2NE host (`AST2500` BMC, `SYS_FAN_4`). On any other motherboard it needs a new fan-header and PWM port map.
 
 ## Locked design parameters
 
