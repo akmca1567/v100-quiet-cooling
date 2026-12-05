@@ -116,4 +116,10 @@ The brief in `SWARM_PROJECT_BRIEF.md` describes a multi-model 4-gate workflow. I
 - `fan_control/` - optional TYAN PWM daemon and systemd units
 - `SWARM_PROJECT_BRIEF.md` - original engineering brief
 
+## More of my work
+
+- [grok-bot-team](https://github.com/akmca1567/grok-bot-team): Sanitized public specs for the Grok Bot team I run daily.
+- [VibeTipper](https://github.com/akmca1567/vibetipper): A free iOS tip calculator that uses emoji vibes instead of percentages.
+- [GitHub profile](https://github.com/akmca1567)
+
 NVIDIA, Tesla, and V100 are trademarks of NVIDIA Corporation. This is an independent cooling accessory, not an NVIDIA product.
